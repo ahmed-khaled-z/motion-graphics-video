@@ -25,7 +25,7 @@ Write the beats as a `B` object of frames, named after what happens (`B.hero`, `
 
 ## 2. Assets
 
-Real product imagery only; no AI-generated scenes. Copy everything into `public/<slug>/`:
+Real product imagery only; no AI-generated scenes. `Photo` from `src/ad/lib.tsx` resolves paths under `public/ad/`, which already holds all 7 covers and the site images; add new images there and put only the voiceover in `public/<slug>/`. Flat SVG characters and props drawn for the video (see `src/dino/art.tsx`: dinosaurs, gate, footprints, valley) are fine; they are brand graphics, not AI renders.
 
 - **Book covers:** admin MCP `books_list` → `book_get` → `coverImageUrl`; download and scale to 900 px wide.
 - **Site images:** `~/projects/iamahero/public/assets/images/`: `dreams/` (one real boy photo, `child.jpg`, plus the same boy as knight, superhero, doctor, footballer), `hero/` (girl photo + astronaut), `how-it-works/` (mom and child unboxing, and more), `after-slider.jpg` (open book mockup).
