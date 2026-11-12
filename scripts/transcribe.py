@@ -4,6 +4,7 @@ usage: transcribe.py <audio16k.f32> <silences.txt> <out.tsv> [model]
 Whisper word starts drift into the preceding silence; each start is snapped
 to the nearest unused silence end within 0.35 s, which is where the voice actually begins.
 """
+import os
 import sys
 
 import numpy as np
@@ -20,7 +21,7 @@ for line in open(silences_path):
 # Passing the array (not the path) sidesteps a PyAV/faster-whisper open() incompatibility.
 audio = np.fromfile(raw, dtype="float32")
 segments, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(
-    audio, language="ar", word_timestamps=True, vad_filter=False
+    audio, language=os.environ.get("VO_LANG", "ar"), word_timestamps=True, vad_filter=False
 )
 
 rows, used = [], set()

@@ -15,7 +15,7 @@ Everything is built in **`~/projects/iamahero-promo`** (Remotion 4). The referen
 bash ~/.claude/skills/motion-graphics-video/scripts/timings.sh "<audio>" <scratch>/t
 ```
 
-It prints the duration and transcript and writes `words.tsv` with each word's snapped **onset** and its frame at 30 fps. Whisper mishears Masri spellings (`حواديد`، `كوا`), so match rows to the script by position rather than by spelling. When a word looks wrong (a shout merged into the next phrase, two words sharing one onset), read the loudness around it:
+For a voiceover that is not Arabic, prefix the language: `VO_LANG=en bash .../timings.sh ...`. It prints the duration and transcript and writes `words.tsv` with each word's snapped **onset** and its frame at 30 fps. Whisper mishears Masri spellings (`حواديد`، `كوا`), so match rows to the script by position rather than by spelling. When a word looks wrong (a shout merged into the next phrase, two words sharing one onset), read the loudness around it:
 
 ```bash
 ~/.claude/skills/motion-graphics-video/.venv/bin/python ~/.claude/skills/motion-graphics-video/scripts/energy.py <scratch>/t/vo16.f32 33.2 35.0
