@@ -1,11 +1,22 @@
 ---
 name: motion-graphics-video
-description: Build a motion-graphics video synced word-for-word to a recorded voiceover, in the Tota Tota Remotion project. Use when the user sends voiceover audio (a TTS .wav/.mp3) to turn into a video, or asks for a motion graphics / promo video from a script (موشن جرافيك، فيديو).
+description: Build a motion-graphics video synced word-for-word to a recorded voiceover, in the Tota Tota Remotion project, in one of several styles (hero-ad illustrated scenes, kinetic headline type with photo cut-outs). Use when the user sends voiceover audio (a TTS .wav/.mp3) to turn into a video, or asks for a motion graphics / promo video from a script (موشن جرافيك، فيديو).
 ---
 
 # Motion-graphics video
 
 Turn a voiceover into a vertical 1080×1920 motion-graphics video where every visual beat lands on its word. Usually follows `voiceover-script`: its **visual notes** are the storyboard and its flagged words are the beats. If there are no notes, derive the storyboard from the transcript.
+
+## 0. Pick the style
+
+Use the style the user or the script names (`voiceover-script` writes it in its brief line). With none named, ask once, with one line on each; with no answer, use `hero-ad`.
+
+| Style | Looks like | Guide |
+|---|---|---|
+| **`hero-ad`** (default) | Illustrated brand scenes: 3D book, circle-wipe reveals, confetti, step badges; no on-screen words beyond CTA, domain, numerals | This file, sections 1–5 |
+| **`kinetic`** | Big headline words building on a plain cream page, real kids as sticker cut-outs, self-drawing doodles, push cuts | [`styles/kinetic.md`](styles/kinetic.md) for sections 2–3; sections 1, 4, 5 here still apply |
+
+A new style gets its own `styles/<name>.md`, its kit in `templates/<name>/`, and a row here. Existing styles stay as they are.
 
 Everything is built in **`~/projects/iamahero-promo`** (Remotion 4). The reference build is `src/ad/`: `lib.tsx` holds the primitives, `scenesA.tsx`/`scenesB.tsx` the scenes, `TotaAd.tsx` the stitching. Read them before writing a new video: new videos reuse `src/ad/lib.tsx` and copy the scene patterns.
 
@@ -25,6 +36,8 @@ Write the beats as a `B` object of frames, named after what happens (`B.hero`, `
 
 ## 2. Assets
 
+(`kinetic`: see [`styles/kinetic.md`](styles/kinetic.md), which adds photo cut-outs with `scripts/cutout.sh`.)
+
 Real product imagery only; no AI-generated scenes. `Photo` from `src/ad/lib.tsx` resolves paths under `public/ad/`, which already holds all 7 covers and the site images; add new images there and put only the voiceover in `public/<slug>/`. Flat SVG characters and props drawn for the video (see `src/dino/art.tsx`: dinosaurs, gate, footprints, valley) are fine; they are brand graphics, not AI renders.
 
 - **Book covers:** admin MCP `books_list` → `book_get` → `coverImageUrl`; download and scale to 900 px wide.
@@ -40,12 +53,14 @@ ffmpeg -loglevel error -y -i <image> -vf "drawgrid=w=100:h=100:t=2:c=yellow@0.8"
 
 ## 3. Build
 
+(`kinetic`: build from `templates/kinetic/` as [`styles/kinetic.md`](styles/kinetic.md) says; the bullets below on frames, beats and delivery size still hold.)
+
 - New folder `src/<slug>/`, composition registered in `src/Root.tsx`: 1080×1920, 30 fps, duration = voiceover + ~2 s hold on the end card.
 - **Absolute frames everywhere.** Scenes read `useCurrentFrame()` directly and key every animation off `B`; stitch them with `Range` + `Reveal` as in `TotaAd.tsx`, so timing never drifts between scenes.
 - **Land on the word:** a `pop` spring peaks ~4 frames after it starts, so start it 2–4 frames before the onset. Hard hits (shake, burst, flash) go exactly on the onset.
 - Primitives in `src/ad/lib.tsx`: `Reveal` (circle wipe with brand ring), `Book3D` + `HeroCover`, `Burst` (confetti/hearts/sparkles), `Rays`, `Twinkles`, `Doodles`, `Blob`, `Crown`, `Heart`, `Sparkle`, `Tap` (finger tap + ripple), `Numeral` (step badge), `lerp`/`pop`/`shake`.
 - Brand: violet `#685bc6`, magenta `#e705a3`, gold `#ffd77a`, cream `#fffdfb`; fonts come from `FontLoader` in `src/brand.ts`.
-- On-screen text is limited to the CTA button, the domain and step numerals; **no captions or subtitles**.
+- On-screen text is limited to the CTA button, the domain and step numerals; **no captions or subtitles**. (`kinetic` is the exception: its headlines are the design, still never full subtitles.)
 
 ## 4. Review loop
 
